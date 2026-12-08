@@ -1,0 +1,21 @@
+{
+  "model_base": "microsoft/codebert-base",
+  "fine_tuning_method": "LoRA (r=8, alpha=16, target_modules=['query', 'value'])",
+  "trainable_params_pct": 0.7072,
+  "dataset_source": "google-research-datasets/mbpp (AST loop-nesting labels: 0, 1, 2)",
+  "splits": {
+    "train": 189,
+    "val": 40,
+    "test": 41
+  },
+  "baseline_test": {
+    "accuracy": 0.3171,
+    "macro_f1": 0.1605,
+    "log_loss": 1.1458
+  },
+  "lora_finetuned_test": {
+    "accuracy": 0.8293,
+    "macro_f1": 0.8291,
+    "log_loss": 0.3948
+  }
+}
