@@ -1,5 +1,9 @@
 # CodeBERT LoRA Benchmark for AST Loop-Nesting Complexity
 
+This project tests whether a small AI model can automatically sort Python functions into three complexity tiers—no loops, a single loop, or nested loops—to help flag slow code early. After lightweight training, the model correctly classifies **83% of unseen functions** (up from 32% before training), showing that a compact, inexpensive model can reliably spot structural patterns in code. However, it was tested on a small sample of 41 functions and still occasionally misses deeply nested loops, so its predictions work best as a fast initial filter rather than a complete replacement for full code analysis.
+
+---
+
 A companion benchmark to my hybrid Python code analysis platform (AST + Gemini 2.5 Flash), evaluating whether a parameter-efficiently fine-tuned `microsoft/codebert-base` model (via PyTorch, Hugging Face `transformers`/`datasets`/`peft`) can classify structural loop-nesting complexity on Python functions.
 
 ## Task & Ground Truth
